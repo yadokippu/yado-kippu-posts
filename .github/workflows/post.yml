@@ -1,0 +1,35 @@
+name: post
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"   # 15分ごと（毎時0分は混むのでずらす）。GitHubの都合で数分〜十数分遅れることがある
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 にすると投稿せず、出す予定だけ表示"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: post due items
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python post.py
+      - name: save posted.json
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain posted.json)" ]; then
+            git config user.name "yado-kippu-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add posted.json
+            git commit -m "posted $(date -u +%FT%TZ)"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
