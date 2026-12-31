@@ -223,6 +223,9 @@
   "reply_id": "18672548899012055"
  },
  "2026-12-31_1115": {
-  "last_error": "POST 29796428420040778/threads_publish -> 400 {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17980858433979811 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"AcdVaZ8V74pXqWXBcw_b5hj\"}}"
+  "state": "done",
+  "first_id": "17956319781057230",
+  "at": "2026-12-31T12:50:50.728194+09:00",
+  "reply_id": "17921482143571705"
  }
 }
