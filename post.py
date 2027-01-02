@@ -2,7 +2,7 @@
 
 - schedule.json：予約の一覧（手元の tools/travel_cloud.py push で足す）
 - posted.json  ：出した記録（このスクリプトが書き、ワークフローがコミットする）
-1組＝1投稿目（画像＋文）→ 2投稿目（1投稿目への返信。文＋リンク）。
+1組＝1投稿目（画像か動画＋文）→ 2投稿目（1投稿目への返信。文＋リンク）。
 予定時刻から MAX_LATE_MIN 分より遅れたものは出さずに "skipped" にする（深夜に古い投稿が出ないように）。
 """
 import json
@@ -88,7 +88,9 @@ def main():
         try:
             if "first_id" not in rec:
                 p = {"text": item["text"]}
-                if item.get("image"):
+                if item.get("video"):
+                    p.update(media_type="VIDEO", video_url=raw_url(item["video"]))
+                elif item.get("image"):
                     p.update(media_type="IMAGE", image_url=raw_url(item["image"]))
                 else:
                     p.update(media_type="TEXT")
